@@ -1,0 +1,94 @@
+/* Simple, responsive style with print rules and subtle animations */
+:root{
+  --bg:#f7f8fb;
+  --card:#ffffff;
+  --accent:#2563eb;
+  --muted:#6b7280;
+  --text:#0f172a;
+  --shadow: 0 6px 18px rgba(16,24,40,0.08);
+  --radius:12px;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Noto Sans",sans-serif;color:var(--text);background:linear-gradient(180deg,#eef2ff 0%, #f7f8fb 100%);}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;background:transparent}
+.topbar h1{margin:0;font-size:1.25rem}
+.actions .btn{margin-left:10px}
+.actions .compact-toggle{display:inline-flex;align-items:center;gap:8px;margin-right:8px;font-size:.95rem;color:var(--muted)}
+.actions .compact-toggle input{width:16px;height:16px;margin-right:6px}
+
+.container{display:grid;grid-template-columns:1fr 480px;gap:24px;padding:20px;max-width:1200px;margin:0 auto}
+@media (max-width:980px){.container{grid-template-columns:1fr;}}
+
+.editor{background:rgba(255,255,255,0.9);padding:18px;border-radius:var(--radius);box-shadow:var(--shadow);min-height:480px;}
+.preview{padding:18px}
+.resume-card{background:var(--card);padding:18px;border-radius:10px;min-height:480px;box-shadow:var(--shadow);overflow:auto}
+.placeholder{color:var(--muted);display:flex;align-items:center;justify-content:center;height:100%}
+
+fieldset{border:0;margin:0 0 14px 0;padding:0}
+legend{font-weight:600;margin-bottom:8px}
+.row{display:flex;gap:10px}
+.row input{flex:1}
+input,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #e6e9ef;background:#fff;outline:none;transition:box-shadow .18s ease,border .12s ease}
+input:focus,textarea:focus{box-shadow:0 6px 18px rgba(37,99,235,0.12);border-color:var(--accent)}
+
+.tags{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0;margin:0}
+.tags li{background:#eef2ff;color:var(--accent);padding:6px 10px;border-radius:999px;font-weight:600;display:flex;align-items:center;gap:8px;animation:pop .18s ease}
+.tags li button{border:0;background:transparent;color:var(--accent);cursor:pointer}
+
+.btn{border:0;padding:10px 12px;border-radius:8px;background:#f1f5f9;color:var(--text);cursor:pointer}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(2,6,23,0.06)}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.small{padding:6px 8px;font-size:.9rem}
+.btn.ghost{background:transparent;border:1px solid #e6e9ef}
+.form-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:10px}
+.tips{color:var(--muted);font-size:.9rem;margin-top:8px}
+
+/* Experience and education list */
+.experience-item,.edu-item{padding:10px;border-radius:8px;border:1px solid #f1f5f9;margin-bottom:10px;background:linear-gradient(180deg,#fff,#fcfcff);display:grid;grid-template-columns:1fr auto;gap:10px;align-items:start}
+.experience-content{display:flex;flex-direction:column;gap:8px}
+.removeBtn{background:#fee2e2;color:#b91c1c;border-radius:8px;padding:6px 8px;border:0}
+
+/* Resume template styles */
+.resume-content{display:flex;gap:18px}
+.resume-left{width:120px;text-align:center;padding-right:12px;border-right:1px solid #f1f5f9}
+.resume-right{flex:1;padding-left:12px}
+.res-name{font-size:1.35rem;font-weight:700}
+.res-title{color:var(--muted);font-weight:600;margin-top:4px}
+.section{margin:10px 0}
+.section h3{margin:0;font-size:0.95rem;color:var(--accent);margin-bottom:6px}
+.section p{margin:0;color:#111827}
+.skills-row{display:flex;gap:8px;flex-wrap:wrap}
+.skill-pill{background:#eef2ff;color:var(--accent);padding:6px 8px;border-radius:999px;}
+
+/* Animation */
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+.preview-show{animation:fadeIn .28s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* Compact mode - short & sweet */
+.resume-card.compact{padding:12px;transition:padding .18s ease, font-size .18s ease}
+.resume-card.compact .res-name{font-size:1.1rem}
+.resume-card.compact .res-title{font-size:.9rem}
+.resume-card.compact .section p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.resume-card.compact .exp-block p{font-size:.95rem}
+.resume-card.compact .resume-right{font-size:.95rem}
+.resume-card.compact .skills-row{gap:6px}
+
+/* Pulse effect to draw attention */
+@keyframes pulse{0%{transform:scale(1);opacity:1}50%{transform:scale(1.02);opacity:.98}100%{transform:scale(1);opacity:1}}
+.pulse{animation:pulse .45s ease}
+
+
+/* Print styles */
+@media print{
+  body,html{background:#fff}
+  header,.editor,.actions,.tips,.form-actions,.footer{display:none !important}
+  .preview,.resume-card{box-shadow:none;border-radius:0;padding:8mm}
+  .resume-card{width:100%;height:100%;}
+}
+
+/* small screens */
+@media (max-width:520px){
+  .resume-content{flex-direction:column}
+  .resume-left{display:flex;width:100%;border-right:none;border-bottom:1px solid #f1f5f9;padding-bottom:12px}
+}

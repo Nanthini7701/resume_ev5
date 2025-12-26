@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Resume Generator</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Resume Generator</h1>
+    <div class="actions">
+      <label class="compact-toggle"><input id="compactToggle" type="checkbox" aria-label="Compact resume" /> Compact (short &amp; sweet)</label>
+      <button id="previewBtn" class="btn">Preview</button>
+      <button id="downloadBtn" class="btn primary">Download PDF</button>
+      <button id="resetBtn" class="btn ghost">Reset</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="editor" aria-label="Resume editor">
+      <form id="resumeForm">
+        <fieldset>
+          <legend>Personal</legend>
+          <div class="row">
+            <input id="fullName" name="fullName" placeholder="Full name" required />
+            <input id="title" name="title" placeholder="Title (e.g. Frontend Developer)" />
+          </div>
+          <div class="row">
+            <input id="email" name="email" placeholder="Email" />
+            <input id="phone" name="phone" placeholder="Phone" />
+          </div>
+          <div class="row">
+            <input id="website" name="website" placeholder="Website / LinkedIn" />
+            <input id="location" name="location" placeholder="Location" />
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Summary</legend>
+          <textarea id="summary" name="summary" placeholder="Short profile summary"></textarea>
+        </fieldset>
+
+        <fieldset class="skillsField">
+          <legend>Skills</legend>
+          <div class="skill-input">
+            <input id="skillInput" placeholder="Type a skill and press Add" />
+            <button id="addSkillBtn" type="button" class="btn small">Add</button>
+          </div>
+          <ul id="skillsList" class="tags"></ul>
+        </fieldset>
+
+        <fieldset id="experienceField">
+          <legend>Experience</legend>
+          <div id="experienceList"></div>
+          <button id="addExpBtn" type="button" class="btn small">+ Add Experience</button>
+        </fieldset>
+
+        <fieldset>
+          <legend>Education</legend>
+          <div id="educationList" class="edu-list">
+            <div class="edu-item">
+              <input class="school" placeholder="School / University" />
+              <input class="degree" placeholder="Degree / Course" />
+              <input class="eduYear" placeholder="Year" />
+            </div>
+          </div>
+          <button id="addEduBtn" type="button" class="btn small">+ Add Education</button>
+        </fieldset>
+
+        <div class="tips">Tip: use <strong>Preview</strong> to update the resume and <strong>Download PDF</strong> to save it via your browser's Print to PDF.</div>
+      </form>
+    </section>
+
+    <aside class="preview" aria-label="Resume preview">
+      <div id="resumePreview" class="resume-card">
+        <div class="placeholder">Your formatted resume preview will appear here</div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer">Built with ♥ </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
